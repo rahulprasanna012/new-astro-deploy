@@ -1,0 +1,199 @@
+ <div className="w-full max-w-md rounded-xl bg-white/95 shadow-2xl backdrop-blur lg:translate-x-[30%]">
+            <div className="rounded-t-xl bg-green-700 px-5 py-3 text-center text-[13px] font-semibold text-white">
+              Enter Details for FREE PREDICTION
+            </div>
+
+            <form onSubmit={handleSubmit} className="p-5 sm:p-6 space-y-4">
+              {error && <p className="text-sm text-red-600">{error}</p>}
+              {success && <p className="text-sm text-green-600">{success}</p>}
+
+              {/* Name */}
+              <div>
+                <SectionLabel>Name</SectionLabel>
+                <div className="relative">
+                  <input
+                    type="text"
+                    aria-label="Name"
+                    placeholder="Enter Your Name"
+                    className={`${fieldBase} pr-9`}
+                    value={form.name}
+                    onChange={(e) => setField("name", e.target.value)}
+                  />
+                  <User className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400" />
+                </div>
+              </div>
+
+              {/* Gender */}
+              <div>
+                <SectionLabel>Gender</SectionLabel>
+                <div className="grid grid-cols-2 gap-3">
+                  {[
+                    { key: "male", label: "Male", icon: <Users className="inline-block mr-2" /> },
+                    { key: "female", label: "Female", icon: <Users className="inline-block mr-2" /> },
+                  ].map((g) => (
+                    <button
+                      type="button"
+                      key={g.key}
+                      onClick={() => setField("gender", g.key)}
+                      className={`rounded-md border px-4 py-2 text-sm font-medium transition ${
+                        form.gender === g.key
+                          ? "border-green-600 bg-green-50 text-green-700"
+                          : "border-gray-300 bg-white text-gray-700 hover:bg-gray-50"
+                      }`}
+                    >
+                      {g.icon}
+                      {g.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Birth Date */}
+              <div>
+                <SectionLabel>Birth Date</SectionLabel>
+                <div className="relative grid grid-cols-12 gap-2">
+                  <input
+                    inputMode="numeric"
+                    pattern="[0-9]*"
+                    maxLength={2}
+                    className={`col-span-4 ${fieldBase}`}
+                    placeholder="DD"
+                    aria-label="Birth day"
+                    value={form.date.dd}
+                    onChange={(e) => setField(["date", "dd"], digitsOnly(e.target.value).slice(0, 2))}
+                  />
+                  <input
+                    inputMode="numeric"
+                    pattern="[0-9]*"
+                    maxLength={2}
+                    className={`col-span-4 ${fieldBase}`}
+                    placeholder="MM"
+                    aria-label="Birth month"
+                    value={form.date.mm}
+                    onChange={(e) => setField(["date", "mm"], digitsOnly(e.target.value).slice(0, 2))}
+                  />
+                  <input
+                    inputMode="numeric"
+                    pattern="[0-9]*"
+                    maxLength={4}
+                    className={`col-span-4 ${fieldBase} pr-9`}
+                    placeholder="YYYY"
+                    aria-label="Birth year"
+                    value={form.date.yyyy}
+                    onChange={(e) => setField(["date", "yyyy"], digitsOnly(e.target.value).slice(0, 4))}
+                  />
+                  <Calendar className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-400" />
+                </div>
+              </div>
+
+              {/* Birth Time */}
+              <div>
+                <SectionLabel>Birth Time</SectionLabel>
+                <div className="grid grid-cols-12 gap-2 items-center">
+                  <div className="col-span-5 relative">
+                    <input
+                      inputMode="numeric"
+                      pattern="[0-9]*"
+                      maxLength={2}
+                      className={`${fieldBase}`}
+                      placeholder="HH"
+                      aria-label="Birth hour"
+                      value={form.time.hh}
+                      onChange={(e) => setField(["time", "hh"], digitsOnly(e.target.value).slice(0, 2))}
+                    />
+                  </div>
+                  <div className="col-span-1 text-center text-gray-500">:</div>
+                  <div className="col-span-6 relative">
+                    <input
+                      inputMode="numeric"
+                      pattern="[0-9]*"
+                      maxLength={2}
+                      className={`${fieldBase} pr-9`}
+                      placeholder="MM"
+                      aria-label="Birth minute"
+                      value={form.time.mm}
+                      onChange={(e) => setField(["time", "mm"], digitsOnly(e.target.value).slice(0, 2))}
+                    />
+                    <Clock className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-400" />
+                  </div>
+                </div>
+                <div className="mt-2 grid grid-cols-2 gap-2">
+                  {[
+                    { key: "AM", icon: <Sun className="inline-block mr-2" /> },
+                    { key: "PM", icon: <Moon className="inline-block mr-2" /> },
+                  ].map((m) => (
+                    <button
+                      type="button"
+                      key={m.key}
+                      onClick={() => setField(["time", "meridiem"], m.key)}
+                      className={`rounded-md border px-4 py-2 text-sm font-medium transition ${
+                        form.time.meridiem === m.key
+                          ? "border-green-600 bg-green-50 text-green-700"
+                          : "border-gray-300 bg-white text-gray-700 hover:bg-gray-50"
+                      }`}
+                    >
+                      {m.icon}
+                      {m.key}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Birth Place */}
+              <div>
+                <SectionLabel>Birth Place</SectionLabel>
+                <div className="relative">
+                  <input
+                    type="text"
+                    aria-label="Birth place"
+                    placeholder="Start Typing, then choose nearest place from list"
+                    className={`${fieldBase} pr-9`}
+                    value={form.place}
+                    onChange={(e) => setField("place", e.target.value)}
+                    list="places"
+                  />
+                  <MapPin className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400" />
+                  {/* Optional: quick sample list; replace with your autocomplete */}
+                  <datalist id="places">
+                    <option value="New Delhi" />
+                    <option value="Mumbai" />
+                    <option value="Bengaluru" />
+                    <option value="Kolkata" />
+                    <option value="Chennai" />
+                  </datalist>
+                </div>
+              </div>
+
+              {/* Marital Status */}
+              <div>
+                <SectionLabel>Marital Status</SectionLabel>
+                <div className="grid grid-cols-2 gap-3">
+                  {statusOptions.map((opt) => (
+                    <button
+                      type="button"
+                      key={opt}
+                      onClick={() => setField("marital", opt)}
+                      className={`rounded-md border px-3 py-2 text-sm font-medium transition ${
+                        form.marital === opt
+                          ? "border-green-600 bg-green-50 text-green-700"
+                          : "border-gray-300 bg-white text-gray-700 hover:bg-gray-50"
+                      }`}
+                    >
+                      {opt}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Submit */}
+              <div className="pt-2">
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-green-600 px-4 py-2.5 text-sm font-semibold text-white shadow hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-600 disabled:opacity-50"
+                >
+                  {loading ? "Submitting..." : "Continue"}
+                </button>
+              </div>
+            </form>
+          </div>

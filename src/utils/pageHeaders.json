@@ -1,0 +1,19 @@
+[{
+        "page": "cart",
+        "title": "Cart",
+        "bg": "/assets/Cart-Bg.png",
+        "height": "160px"
+    },
+    {
+        "page": "wishlist",
+        "title": "Wishlist",
+        "bg": "/assets/Wishlist-Bg.png",
+        "height": "160px"
+    },
+    {
+        "page": "details",
+        "title": "Details",
+        "bg": "/assets/Product-Bg.png",
+        "height": "180px"
+    }
+]

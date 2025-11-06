@@ -1,0 +1,25 @@
+// src/components/common/Layout.jsx
+import React from "react";
+import { Outlet } from "react-router-dom";
+import Navbar from "./Navbar";
+import Footer from "./Footer";
+
+const Layout = () => {
+  return (
+    <div className="min-h-screen bg-gray-50 flex flex-col">
+      <header>
+        <Navbar />
+      </header>
+
+      <main className="flex-grow">
+        <Outlet />
+      </main>
+
+      <footer>
+        <Footer />
+      </footer>
+    </div>
+  );
+};
+
+export default Layout;
